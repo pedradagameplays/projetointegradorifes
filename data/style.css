@@ -1,0 +1,387 @@
+:root {
+  --page-background: #d9dcd6;
+  --seletor-background: #c8ccc5;
+  --remote-body-color: #23262b;
+  --key-color: #34383f;
+  --key-pressed-color: #434850;
+  --text-color: #eceee9;
+  --muted-text-color: #8a9099;
+  --accent-color: #e19468f5;
+  --power-color: #e5584f;
+  --vermelho-color: #e5584f;
+  --amarelo-color: #cbce2a;
+  --verde-color: #25b125;
+  --azul-color: #3b79ec;
+  --seletor-text-color: #23262b;
+  --bolhinha-background: rgba(0, 0, 0, 0.08);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page-background: #18120e;
+    --seletor-background: #1b140f;
+    --seletor-text-color: #d5c9c4;
+    --bolhinha-background: rgba(255, 255, 255, 0.09);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  background: var(--page-background);
+  color: var(--text-color);
+  font-family: ui-rounded, "Segoe UI", system-ui, sans-serif;
+}
+
+.icon {
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+}
+
+
+/* o seletor de aparelhos, que e a barrinha que se expande */
+
+.seletor {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  padding-top: env(safe-area-inset-top, 0px);
+  background: var(--seletor-background);
+  color: var(--seletor-text-color);
+}
+
+.seletor-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 18px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.seletor-current {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.seletor-chevron {
+  transition: transform 0.2s;
+}
+
+.seletor-toggle[aria-expanded="true"] .seletor-chevron {
+  transform: rotate(180deg);
+}
+
+.painel-seletor {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.2s;
+}
+
+.painel-seletor--open {
+  grid-template-rows: 1fr;
+}
+
+.painel-seletor-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.painel-seletor-content {
+  padding: 0 18px 16px;
+}
+
+.seletor-heading {
+  margin: 10px 0 8px;
+  font-size: 11px;
+  letter-spacing: 0.07em;
+  text-transform: lowercase;
+  opacity: 0.70;
+}
+
+.bolhinha-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.bolhinha {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--bolhinha-background);
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bolhinha[aria-pressed="true"] {
+  background: var(--accent-color);
+  color: var(--remote-body-color);
+}
+
+
+/* corpo do nosso controle remoto virtual */
+
+.remote {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 340px;
+  margin: 22px auto calc(30px + env(safe-area-inset-bottom, 0px));
+  padding: 26px 22px;
+  border-radius: 44px 44px 56px 56px;
+  background: var(--remote-body-color);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+}
+
+
+/* seção dos botões */
+
+.key {
+  min-height: 48px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--key-color);
+  color: var(--text-color);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  transition: transform 0.08s, background 0.08s;
+}
+
+.key:active {
+  background: var(--key-pressed-color);
+  transform: scale(0.93);
+}
+
+.key:focus-visible,
+.bolhinha:focus-visible,
+.seletor-toggle:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+.key--power {
+  background: var(--power-color);
+  font-size: 20px;
+  border-radius: 99px;
+}
+
+.key--amarelo {
+  background: var(--amarelo-color);
+  font-size: 20px;
+  border-radius: 20px;
+  min-height: 32px;
+}
+
+.key--azul {
+  background: var(--azul-color);
+  font-size: 20px;
+  border-radius: 20px;
+  min-height: 32px;
+}
+
+.key--vermelho {
+  background: var(--vermelho-color);
+  font-size: 20px;
+  border-radius: 20px;
+  min-height: 32px;
+}
+
+.key--verde {
+  background: var(--verde-color);
+  font-size: 20px;
+  border-radius: 20px;
+  min-height: 32px;
+}
+
+.key--unassigned {
+  opacity: 0.38;
+}
+
+.key-spacer {
+  visibility: hidden;
+}
+
+
+/* linha dos botoes, que compartilham a largura igualmente */
+
+.key-row {
+  display: flex;
+  gap: 10px;
+}
+
+.key-row .key {
+  flex: 1;
+}
+
+
+/* grid de botoes (quantidade de colunas definido la no app.js) */
+
+.key-grid {
+  display: grid;
+  gap: 10px;
+}
+
+
+/* botoes extendidos de volume ou canal ou sla */
+
+.rocker-group {
+  display: flex;
+  justify-content: space-around;
+}
+
+.rocker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 76px;
+  border-radius: 38px;
+  background: var(--key-color);
+  overflow: hidden;
+}
+
+.rocker .key {
+  width: 100%;
+  height: 56px;
+  border-radius: 0;
+  background: transparent;
+  font-size: 18px;
+}
+
+.rocker .key:active {
+  background: var(--key-pressed-color);
+}
+
+.rocker-label {
+  padding: 2px 0;
+  color: var(--muted-text-color);
+  font-size: 12px;
+}
+
+
+/* botao direcional (dpad) (um grid 3x3) */
+
+.dpad {
+  display: grid;
+  grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+  align-self: center;
+  width: 226px;
+  height: 226px;
+  padding: 6px;
+  border-radius: 50%;
+  background: var(--key-color);
+}
+
+.dpad .key {
+  min-height: 0;
+  border-radius: 50%;
+  background: transparent;
+  font-size: 22px;
+}
+
+.dpad .key:active {
+  background: var(--key-pressed-color);
+}
+
+.dpad .key--up    { grid-area: 1 / 2; }
+.dpad .key--left  { grid-area: 2 / 1; }
+.dpad .key--ok    { grid-area: 2 / 2; background: var(--remote-body-color); font-size: 14px; }
+.dpad .key--right { grid-area: 2 / 3; }
+.dpad .key--down  { grid-area: 3 / 2; }
+
+
+/* popup da mensagem de erro */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: var(--remote-body-color);
+  color: var(--text-color);
+  font-size: 14px;
+  opacity: 0;
+  transform: translate(-50%, 40px);
+  transition: opacity 0.2s, transform 0.2s;
+  pointer-events: none;
+}
+
+.toast--visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+
+/* controles do ar condicionado */
+
+.key--selected {
+  background: var(--accent-color);
+  color: var(--remote-body-color);
+}
+
+.ac-temperatura {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ac-temperatura .key {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  font-size: 20px;
+}
+
+.ac-leitura {
+  flex: 1;
+  text-align: center;
+  color:#c9f2c9
+}
+
+.ac-leitura--off {
+  opacity: 0.45;
+  color:#bfa6a6
+}
+
+.ac-leitura-temperatura {
+  font-size: 44px;
+  font-weight: 700;
+}
+
+.ac-leitura-status {
+  color: var(--muted-text-color);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: lowercase;
+}
+/* comentar num arquivo css e sacanagem*/

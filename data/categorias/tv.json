@@ -1,0 +1,45 @@
+{
+  "kind": "commands",
+  "buttons": {
+    "power": {"icon": "power-off", "title": "Power", "style": "power"},
+    "input": {"icon": "right-to-bracket", "title": "Input"},
+    "home":  {"icon": "house", "title": "Home"},
+    "n1": {"label": "1"}, "n2": {"label": "2"}, "n3": {"label": "3"},
+    "n4": {"label": "4"}, "n5": {"label": "5"}, "n6": {"label": "6"},
+    "n7": {"label": "7"}, "n8": {"label": "8"}, "n9": {"label": "9"},
+    "n0": {"label": "0"},
+    "amarelo" : {"icon": "circle", "title": "Amarelo", "style": "amarelo"},
+    "vermelho" : {"icon": "circle", "title": "Vermelho", "style": "vermelho"},
+    "azul" : {"icon": "circle", "title": "Azul", "style": "azul"},
+    "verde" : {"icon": "circle", "title": "Verde", "style": "verde"},
+    "mute": {"icon": "volume-xmark", "title": "Mute"},
+    "vol_up":   {"icon": "plus",  "title": "Volume up"},
+    "vol_down": {"icon": "minus", "title": "Volume down"},
+    "ch_up":    {"icon": "plus",  "title": "Channel up"},
+    "ch_down":  {"icon": "minus", "title": "Channel down"},
+    "up":    {"icon": "caret-up",    "title": "Up"},
+    "down":  {"icon": "caret-down",  "title": "Down"},
+    "left":  {"icon": "caret-left",  "title": "Left"},
+    "right": {"icon": "caret-right", "title": "Right"},
+    "ok":    {"label": "OK"},
+    "back": {"icon": "rotate-left", "title": "Back"},
+    "menu": {"icon": "bars", "title": "Menu"},
+    "exit": {"icon": "xmark", "title": "Exit"},
+    "rew":   {"icon": "backward", "title": "Rewind"},
+    "play":  {"icon": "play",     "title": "Play"},
+    "pause": {"icon": "pause",    "title": "Pause"},
+    "ff":    {"icon": "forward",  "title": "Fast forward"}
+  },
+  "layout": [
+    {"type": "row", "buttons": ["power", "input", "home"]},
+    {"type": "grid", "cols": 3, "buttons": ["n1","n2","n3","n4","n5","n6","n7","n8","n9",null,"n0","mute"]},
+    {"type": "rockers", "items": [
+      {"label": "Vol", "up": "vol_up", "down": "vol_down"},
+      {"label": "Ch",  "up": "ch_up",  "down": "ch_down"}
+    ]},
+    {"type": "dpad", "up": "up", "down": "down", "left": "left", "right": "right", "ok": "ok"},
+    {"type": "row", "buttons": ["back", "menu", "exit"]},
+    {"type": "row", "buttons": ["rew", "play", "pause", "ff"]},
+    {"type": "row", "buttons": ["amarelo", "azul", "vermelho", "verde"]}
+  ]
+}

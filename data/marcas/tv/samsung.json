@@ -1,0 +1,17 @@
+{
+  "protocolo": "NEC",
+  "bits": 32,
+  "codigos": {
+    "power": "0xE0E040BF", "input": "0xE0E0807F", "home": "0xE0E09E61",
+    "n1": "0xE0E020DF", "n2": "0xE0E0A05F", "n3": "0xE0E0609F",
+    "n4": "0xE0E010EF", "n5": "0xE0E0906F", "n6": "0xE0E050AF",
+    "n7": "0xE0E030CF", "n8": "0xE0E0B04F", "n9": "0xE0E0708F",
+    "n0": "0xE0E08877", "mute": "0xE0E0F00F",
+    "vol_up": "0xE0E0E01F", "vol_down": "0xE0E0D02F",
+    "ch_up": "0xE0E048B7", "ch_down": "0xE0E008F7",
+    "up": "0xE0E016E9", "down": "0xE0E08679", "left": "0xE0E0A659", "right": "0xE0E046B9",
+    "ok": "0x20DF22DD", "back": "0xE0E01AE5", "menu": "0xE0E058A7", "exit": "0xE0E0B44B",
+    "rew": "0xE0E0A25D", "play": "0xE0E0E21D", "pause": "0xE0E052AD", "ff": "0xE0E012ED",
+    "amarelo": "0xE0E0A857", "azul": "0xE0E06897", "vermelho": "0xE0E036C9", "verde": "0xE0E028D7"
+  }
+}

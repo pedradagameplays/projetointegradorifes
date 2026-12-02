@@ -1,0 +1,19 @@
+{
+  "protocolo": "SONY",
+  "bits": 20,
+  "codigos": {
+    "power": "0xA8B47", "input": "0x20DFD02F", "home": "0x42B47",
+    "n1": "0x20DF8877", "n2": "0x20DF48B7", "n3": "0x20DFC837",
+    "n4": "0x20DF28D7", "n5": "0x20DFA857", "n6": "0x20DF6897",
+    "n7": "0x20DFE817", "n8": "0x20DF18E7", "n9": "0x20DF9867",
+    "n0": "0x20DF08F7", "legenda": "0xC6B47", "audio": "0x26B47", "display": "xfersef", 
+    "stop": "0x18B47", "eject": "0x68B47", "mudo": "0x20DF906F",
+    "proximo": "0x6AB47", "anterior": "0xEAB47", 
+    "vol_up": "0x20DF40BF", "vol_down": "0xC90", "favoritos": "0xBCB47",
+    "topomenu": "0x34B47", "menu": "0x94B47",
+    "up": "0x9CB47", "down": "0x5CB47", "left": "0xDCB47", "right": "0x3CB47",
+    "ok": "0xBCB47", "back": "0xC2B47", "exit": "0x20DFDB24",
+    "rew": "0xD8B47", "play": "0x58B47", "pause": "0x98B47", "ff": "0x38B47",
+    "amarelo": "0x96B47", "azul": "0x66B47", "vermelho": "0xE6B47", "verde": "0x16B47"
+  }
+}

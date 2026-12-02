@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Controle Remoto</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="seletor">
+    <button class="seletor-toggle" id="seletor-toggle" aria-expanded="false" aria-controls="painel-seletor">
+      <span class="seletor-current" id="seletor-current"></span>
+      <svg class="icon seletor-chevron"><use href="icons.svg#chevron-down"/></svg>
+    </button>
+
+    <div class="painel-seletor" id="painel-seletor" inert>
+      <div class="painel-seletor-inner">
+        <div class="painel-seletor-content">
+          <p class="seletor-heading">Aparelho</p>
+          <div class="bolhinha-row" id="categoria-row"></div>
+          <p class="seletor-heading">Marca</p>
+          <div class="bolhinha-row" id="marca-row"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="remote" id="remote"></main>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+
+</html>

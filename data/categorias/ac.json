@@ -1,0 +1,28 @@
+{
+  "kind": "state",
+  "endpoint": "/api/enviar/b",
+  "limits": {"min": 16, "max": 30},
+  "estadoPadrao": {"power": false, "modo": "cool", "temp": 20, "vento": "auto", "swing": false, "turbo": false, "light": true},
+  "layout": [
+    {"type": "temperatura"},
+    {"type": "choice", "setting": "modo", "options": [
+      {"value": "auto", "icon": "wand-magic-sparkles", "title": "Auto"},
+      {"value": "cool", "icon": "snowflake", "title": "Esfriar"},
+      {"value": "dry",  "icon": "droplet", "title": "Secar"},
+      {"value": "vento",  "icon": "fan", "title": "Ventilar"},
+      {"value": "heat", "icon": "sun", "title": "Esquentar"}
+    ]},
+    {"type": "choice", "setting": "vento", "options": [
+      {"value": "auto",   "label": "Auto"},
+      {"value": "low",    "label": "Baixo"},
+      {"value": "medium", "label": "Medio"},
+      {"value": "high",   "label": "Alto"}
+    ]},
+    {"type": "toggles", "toggles": [
+      {"setting": "power", "icon": "power-off", "title": "Power", "style": "power"},
+      {"setting": "swing", "icon": "arrows-up-down", "title": "Swing"},
+      {"setting": "turbo", "icon": "bolt", "title": "Turbo"},
+      {"setting": "light", "icon": "lightbulb", "title": "Display light"}
+    ]}
+  ]
+}

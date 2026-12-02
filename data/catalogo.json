@@ -1,0 +1,31 @@
+{
+  "categorias": [
+    {
+      "id": "tv", "name": "TV", "icon": "tv", "file": "categorias/tv.json",
+      "marcas": [
+        {"id": "lg", "name": "LG", "file": "marcas/tv/lg.json"},
+        {"id": "samsung", "name": "Samsung", "file": "marcas/tv/samsung.json"}
+      ]
+    },    
+    {
+      "id": "bd", "name": "Blu-Ray", "icon": "compact-disc", "file": "categorias/bd.json",
+      "marcas": [
+        {"id": "sony", "name": "Sony", "file": "marcas/bd/sony.json"}
+      ]
+    },
+    {
+      "id": "projetor", "name": "Projetor", "icon": "film", "file": "categorias/projetor.json",
+      "marcas": [
+        {"id": "epson", "name": "Epson", "file": "marcas/projetor/epson.json"}
+      ]
+    },
+    {
+      "id": "ac", "name": "AC", "icon": "snowflake", "file": "categorias/ac.json",
+      "marcas": [
+        {"id": "gree", "name": "Gree", "file": "marcas/ac/gree.json"},
+        {"id": "lg", "name": "LG", "file": "marcas/ac/lg.json"},
+        {"id": "midea", "name": "Midea", "file": "marcas/ac/midea.json"}
+      ]
+    }
+  ]
+}

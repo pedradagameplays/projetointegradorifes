@@ -1,0 +1,28 @@
+{
+  "kind": "commands",
+  "buttons": {
+    "power":  {"icon": "power-off", "title": "Power", "style": "power"},
+    "source": {"icon": "right-to-bracket", "title": "Source"},
+    "freeze": {"icon": "snowflake", "title": "Freeze"},
+    "up":    {"icon": "caret-up",    "title": "Up"},
+    "down":  {"icon": "caret-down",  "title": "Down"},
+    "left":  {"icon": "caret-left",  "title": "Left"},
+    "right": {"icon": "caret-right", "title": "Right"},
+    "ok":    {"label": "Enter"},
+    "menu":  {"icon": "bars", "title": "Menu"},
+    "back":   {"icon": "rotate-left", "title": "Esc"},
+    "vol_up":   {"icon": "plus",  "title": "Volume up"},
+    "vol_down": {"icon": "minus", "title": "Volume down"},
+    "aspect": {"icon": "expand", "title": "Aspect"},
+    "zoomin": {"icon": "caret-down",     "title": "Zoom In"},
+    "zoomout": {"icon": "caret-up",     "title": "Zoom out"}
+  },
+  "layout": [
+    {"type": "row", "buttons": ["power", "source"]},
+    {"type": "row", "buttons": ["aspect", "freeze"]},
+    {"type": "dpad", "up": "up", "down": "down", "left": "left", "right": "right", "ok": "ok"},
+    {"type": "row", "buttons": ["menu", "back"]},
+    {"type": "rockers", "items": [{"label": "Vol", "up": "vol_up", "down": "vol_down"}]},
+    {"type": "row", "buttons": ["zoomin", "zoomout"]}
+  ]
+}

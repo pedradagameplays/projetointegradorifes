@@ -1,0 +1,12 @@
+{
+  "protocolo": "EPSON",
+  "codigos": {
+    "power": "EPSON_CMD_POWER", "source": "EPSON_CMD_SOURCE_SEARCH", 
+    "home": "EPSON_CMD_HOME", "freeze": "EPSON_CMD_FREEZE",
+    "vol_up": "EPSON_CMD_VOL_UP", "vol_down": "EPSON_CMD_VOL_DOWN",
+    "menu": "EPSON_CMD_MENU", "aspect": "EPSON_CMD_ASPECT",
+    "up": "EPSON_CMD_UP", "down": "EPSON_CMD_DOWN", "left": "EPSON_CMD_LEFT", "right": "EPSON_CMD_RIGHT",
+    "ok": "EPSON_CMD_ENTER", "back": "EPSON_CMD_ESC", 
+    "zoomin": "EPSON_CMD_ZOOM_IN", "zoomout": "EPSON_CMD_ZOOM_OUT"
+  }
+}
